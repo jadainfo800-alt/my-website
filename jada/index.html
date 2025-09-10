@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jada 5 - Spinning Wheel & Games Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6cfa;
+            --primary-dark: #3a5bd9;
+            --secondary: #f5f7ff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --background: #ffffff;
+            --card-bg: #f8fafc;
+            --success: #48bb78;
+            --danger: #e53e3e;
+            --warning: #ed8936;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --footer-bg: #2d3748;
+            --footer-text: #e2e8f0;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-theme {
+            --primary: #5b7efc;
+            --primary-dark: #4a6cfa;
+            --secondary: #2d3748;
+            --text: #e2e8f0;
+            --text-light: #a0aec0;
+            --background: #1a202c;
+            --card-bg: #2d3748;
+            --border: #4a5568;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --footer-bg: #1a202c;
+            --footer-text: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: var(--radius);
+            z-index: 1;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-content a {
+            color: var(--text);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-switch {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .theme-switch:hover {
+            transform: rotate(30deg);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .user-profile:hover {
+            opacity: 0.8;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .user-name {
+            font-weight: 500;
+        }
+
+        .dropdown-icon {
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .user-profile:hover .dropdown-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Wallet Balance in Header */
+        .wallet-balance {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .wallet-balance:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .wallet-balance i {
+            margin-right: 0.5rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+            }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius);
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .sidebar-menu i {
+            margin-right: 0.8rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            flex: 1;
+        }
+
+        .welcome-banner {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .welcome-banner h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border);
+            margin-left: 1rem;
+        }
+
+        /* Game Categories Section */
+        .game-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .game-category-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+
+        .game-category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-category-card h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-category-card p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .play-game-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .play-game-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Game Containers */
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .game-title i {
+            font-size: 2rem;
+        }
+
+        /* Addictive Elements */
+        .addictive-elements {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .streak-counter {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .daily-bonus {
+            background: linear-gradient(135deg, var(--warning) 0%, #f56565 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s;
+        }
+        
+        .daily-bonus:hover {
+            transform: scale(1.05);
+        }
+        
+        .vip-status {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--silver) 100%);
+            color: black;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .game-info {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: var(--secondary);
+            border-radius: var(--radius);
+        }
+
+        .odds-info {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .balance-info {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .balance-amount {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        /* Betting Tiers */
+        .betting-tiers {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .bet-tier {
+            padding: 0.7rem 1.2rem;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bet-tier.active {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .bet-tier:hover:not(.active) {
+            background-color: var(--secondary);
+        }
+
+        /* Manual Bet Input */
+        .manual-bet {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .manual-bet input {
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            font-weight: bold;
+            text-align: center;
+            width: 120px;
+        }
+        
+        .manual-bet span {
+            font-weight: bold;
+        }
+
+        /* Coin Mode Selection */
+        .coin-mode {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mode-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .mode-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(74, 108, 250, 0.5);
+        }
+        
+        .mode-btn:hover:not(.active) {
+            background-color: var(--secondary);
+        }
+
+        /* Bet Selection */
+        .bet-selection {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .bet-btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 120px;
+        }
+
+        .bet-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(74, 108, 250, 0.5);
+        }
+
+        .bet-btn:hover:not(.active) {
+            background-color: var(--secondary);
+        }
+
+        .bet-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Coin Container */
+        .special-effects {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .coins-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+            perspective: 1000px;
+        }
+
+        .coin-wrapper {
+            width: 150px;
+            height: 150px;
+            position: relative;
+        }
+
+        .coin {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.5s ease-out;
+        }
+
+        .coin-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        /* Realistic Ugandan Shilling Coin Design */
+        .heads {
+            background: radial-gradient(circle at 30% 30%, #f9e076, #d4af37);
+            border: 8px solid #d4af37;
+            box-shadow: inset 0 0 20px rgba(139, 69, 19, 0.6), 0 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .heads::before {
+            content: "1000";
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8b4513;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        .heads::after {
+            content: "";
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border: 3px solid #8b4513;
+            border-radius: 50%;
+            box-shadow: inset 0 0 15px rgba(139, 69, 19, 0.5);
+        }
+
+        .tails {
+            background: radial-gradient(circle at 30% 30%, #e0e0e0, #c0c0c0);
+            border: 8px solid #c0c0c0;
+            box-shadow: inset 0 0 20px rgba(105, 105, 105, 0.6), 0 0 15px rgba(0, 0, 0, 0.4);
+            transform: rotateY(180deg);
+        }
+
+        .tails::before {
+            content: "UGX";
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #696969;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        .tails::after {
+            content: "";
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border: 3px solid #696969;
+            border-radius: 50%;
+            box-shadow: inset 0 0 15px rgba(105, 105, 105, 0.5);
+        }
+
+        .coin-edge {
+            position: absolute;
+            width: 100%;
+            height: 15%;
+            top: 42.5%;
+            background: linear-gradient(90deg, #8b4513, #a9a9a9, #8b4513);
+            border-radius: 5px;
+            transform: rotateX(90deg);
+        }
+
+        /* Dice Container */
+        .dice-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            perspective: 1000px;
+        }
+
+        .dice {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+
+        .dice-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            backface-visibility: hidden;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: black;
+            position: absolute;
+        }
+
+        /* Dice face configurations */
+        .face-1 .dot:nth-child(1) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        
+        .face-2 .dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-2 .dot:nth-child(2) { bottom: 25%; right: 25%; }
+        
+        .face-3 .dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-3 .dot:nth-child(2) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .face-3 .dot:nth-child(3) { bottom: 25%; right: 25%; }
+        
+        .face-4 .dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-4 .dot:nth-child(2) { top: 25%; right: 25%; }
+        .face-4 .dot:nth-child(3) { bottom: 25%; left: 25%; }
+        .face-4 .dot:nth-child(4) { bottom: 25%; right: 25%; }
+        
+        .face-5 .dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-5 .dot:nth-child(2) { top: 25%; right: 25%; }
+        .face-5 .dot:nth-child(3) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .face-5 .dot:nth-child(4) { bottom: 25%; left: 25%; }
+        .face-5 .dot:nth-child(5) { bottom: 25%; right: 25%; }
+        
+        .face-6 .dot:nth-child(1) { top: 25%; left: 25%; }
+        .face-6 .dot:nth-child(2) { top: 25%; right: 25%; }
+        .face-6 .dot:nth-child(3) { top: 50%; left: 25%; transform: translateY(-50%); }
+        .face-6 .dot:nth-child(4) { top: 50%; right: 25%; transform: translateY(-50%); }
+        .face-6 .dot:nth-child(5) { bottom: 25%; left: 25%; }
+        .face-6 .dot:nth-child(6) { bottom: 25%; right: 25%; }
+
+        /* Dice face positions */
+        .front  { transform: translateZ(50px); }
+        .back   { transform: rotateY(180deg) translateZ(50px); }
+        .right  { transform: rotateY(90deg) translateZ(50px); }
+        .left   { transform: rotateY(-90deg) translateZ(50px); }
+        .top    { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+        /* Flip/Roll Button */
+        .action-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Premium Features */
+        .premium-features {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--secondary) 100%);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+        
+        .premium-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .premium-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .premium-btn {
+            background: linear-gradient(135deg, var(--gold) 0%, #ffaa00 100%);
+            color: #000;
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.8rem 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .premium-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Result Container */
+        .result-container {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            background-color: var(--secondary);
+            display: none;
+        }
+
+        .result-outcome, .result-sum {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .result-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .win {
+            color: var(--success);
+        }
+
+        .lose {
+            color: var(--danger);
+        }
+
+        .neutral {
+            color: var(--warning);
+        }
+
+        /* Win Animation */
+        .win-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.7;
+        }
+        
+        .near-miss {
+            animation: nearMiss 0.5s ease-in-out;
+        }
+        
+        @keyframes nearMiss {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+        
+        @keyframes flip {
+            0% { transform: rotateY(0); }
+            100% { transform: rotateY(1980deg); }
+        }
+        
+        @keyframes roll {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg); }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--footer-text);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--footer-text);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Game Sections */
+        .game-section {
+            display: none;
+        }
+
+        .game-section.active {
+            display: block;
+        }
+
+        /* Back to Dashboard Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary);
+            color: var(--primary);
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-button:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                margin-bottom: 2rem;
+            }
+
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .sidebar-menu li {
+                margin-bottom: 0;
+            }
+
+            .sidebar-menu a {
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .game-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .coins-container {
+                gap: 1.5rem;
+            }
+
+            .coin-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+
+            .dice-container {
+                gap: 1rem;
+            }
+
+            .dice {
+                width: 80px;
+                height: 80px;
+            }
+
+            .bet-selection, .betting-tiers, .coin-mode, .manual-bet {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .bet-btn, .bet-tier, .mode-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .addictive-elements {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .premium-buttons {
+                flex-direction: column;
+            }
+            
+            .premium-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .wallet-balance .balance-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-name {
+                display: none;
+            }
+
+            .coin-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+
+            .coin-face::before {
+                font-size: 1.5rem;
+            }
+
+            .dice {
+                width: 60px;
+                height: 60px;
+            }
+
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .game-container {
+                padding: 1rem;
+            }
+            
+            .game-title {
+                font-size: 1.5rem;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+            
+            .coins-container {
+                gap: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-ticket-alt"></i>
+                <span>Jada 5</span>
+            </div>
+            
+            <nav class="nav-links" id="mainNav">
+                <a href="#" data-section="dashboard">Home</a>
+                <div class="dropdown">
+                    <a href="#">Games <i class="fas fa-chevron-down" style="font-size: 0.8rem; margin-left: 0.3rem;"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#" data-game="wheel">Spinning Wheel</a>
+                        <a href="#" data-game="coin">Coin Flip</a>
+                        <a href="#" data-game="dice">Dice Game</a>
+                    </div>
+                </div>
+                <a href="#">Results</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            
+            <div class="user-actions">
+                <div class="wallet-balance" id="walletBtn">
+                    <i class="fas fa-wallet"></i>
+                    <span class="balance-text">Balance: </span>
+                    <span id="header-balance">UGX 0.00</span>
+                </div>
+                
+                <button id="themeSwitcher" class="theme-switch">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <div class="user-avatar">D</div>
+                    <span class="user-name">David</span>
+                    <i class="fas fa-chevron-down dropdown-icon"></i>
+                    
+                    <!-- User dropdown menu -->
+                    <div class="dropdown-content" style="right: 0; left: auto; min-width: 180px;">
+                        <a href="#" data-section="profile"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" data-section="settings"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+                
+                <div id="authButtons">
+                    <button class="btn btn-secondary" id="loginBtn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Login</button>
+                    <button class="btn btn-primary" id="signupBtn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Sign Up</button>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Authentication Section (Initially Hidden) -->
+    <div id="authSection" class="container main-content" style="display: none;">
+        <!-- Auth content remains the same as in your original index.html -->
+    </div>
+    
+    <!-- Main Dashboard Content (Initially Shown) -->
+    <div id="dashboardSection">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Spin & Win with Jada 5!</h1>
+                <p>Try our exciting games for a chance to win instant prizes. Choose your game and win big!</p>
+                <div class="cta-buttons">
+                    <a href="#game-categories" class="btn btn-primary">Play Now</a>
+                    <a href="#" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Main Content -->
+        <div class="container main-content">
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" data-section="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#" data-section="wallet"><i class="fas fa-wallet"></i> My Wallet</a></li>
+                        <li><a href="#"><i class="fas fa-ticket-alt"></i> My Tickets</a></li>
+                        <li><a href="#"><i class="fas fa-history"></i> Draw History</a></li>
+                        <li><a href="#" data-section="referrals"><i class="fas fa-user-friends"></i> Referrals</a></li>
+                        <li><a href="#"><i class="fas fa-gift"></i> Promotions</a></li>
+                        <li><a href="#" data-section="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div class="dashboard-content">
+                    <!-- Welcome Banner -->
+                    <div class="welcome-banner dashboard-section">
+                        <h1 id="welcome-user">Welcome to Jada 5!</h1>
+                        <p>Try our exciting games for a chance to win instant prizes!</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-cards dashboard-section">
+                        <div class="stat-card">
+                            <i class="fas fa-ticket-alt"></i>
+                            <h3>TODAY'S SPINS</h3>
+                            <div class="value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-week"></i>
+                            <h3>TOTAL SPINS</h3>
+                            <div class="value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-trophy"></i>
+                            <h3>TOTAL WINNINGS</h3>
+                            <div class="value">0 UGX</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-friends"></i>
+                            <h3>REFERRAL EARNINGS</h3>
+                            <div class="value">0 UGX</div>
+                        </div>
+                    </div>
+
+                    <!-- Game Categories Section -->
+                    <div id="game-categories" class="game-categories dashboard-section">
+                        <h2 class="section-title">Our Games</h2>
+                        <div class="game-categories">
+                            <!-- Spinning Wheel -->
+                            <div class="game-category-card">
+                                <div>
+                                    <h3>Spinning Wheel</h3>
+                                    <p>Spin the wheel and win amazing prizes!</p>
+                                </div>
+                                <button class="play-game-btn" data-game="wheel">Play Now</button>
+                            </div>
+                            
+                            <!-- Coin Flip -->
+                            <div class="game-category-card">
+                                <div>
+                                    <h3>Coin Flip Master</h3>
+                                    <p>Test your luck with the classic coin flip game!</p>
+                                </div>
+                                <button class="play-game-btn" data-game="coin">Play Now</button>
+                            </div>
+                            
+                            <!-- Dice Game -->
+                            <div class="game-category-card">
+                                <div>
+                                    <h3>Lucky Dice</h3>
+                                    <p>Roll the dice and win big!</p>
+                                </div>
+                                <button class="play-game-btn" data-game="dice">Play Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spinning Wheel Games Section -->
+                    <div id="wheel-games" class="draws-section dashboard-section">
+                        <!-- Your existing wheel games content -->
+                    </div>
+
+                    <!-- Current Draws -->
+                    <div class="draws-section dashboard-section">
+                        <!-- Your existing draws content -->
+                    </div>
+
+                    <!-- Recent Tickets -->
+                    <div class="tickets-section dashboard-section">
+                        <!-- Your existing tickets content -->
+                    </div>
+
+                    <!-- Referrals Section -->
+                    <div id="referrals-section" class="referrals-section dashboard-section">
+                        <!-- Your existing referrals content -->
+                    </div>
+
+                    <!-- Wallet Section -->
+                    <div id="wallet-section" class="wallet-section dashboard-section">
+                        <!-- Your existing wallet content -->
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="settings-section" class="settings-section dashboard-section">
+                        <!-- Your existing settings content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coin Flip Game Section -->
+    <div id="coin-game-section" class="game-section">
+        <div class="container main-content">
+            <a href="#" class="back-button" data-section="dashboard">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            
+            <div class="game-container">
+                <h1 class="game-title"><i class="fas fa-coins"></i> Ultimate Coin Flip</h1>
+                
+                <!-- Addictive Elements -->
+                <div class="addictive-elements">
+                    <div class="streak-counter">
+                        <i class="fas fa-fire"></i> Win Streak: <span id="streakCount">0</span>
+                    </div>
+                    <div class="daily-bonus" id="dailyBonus">
+                        <i class="fas fa-gift"></i> Daily Bonus
+                    </div>
+                    <div class="vip-status">
+                        <i class="fas fa-crown"></i> Bronze VIP
+                    </div>
+                </div>
+                
+                <div class="game-info">
+                    <p>Bet <span class="odds-info" id="currentBetDisplay">200</span> UGX to win <span class="odds-info" id="potentialWin">500</span> UGX (<span id="multiplier">2.5</span>x)</p>
+                </div>
+                
+                <!-- Betting Tiers -->
+                <div class="betting-tiers">
+                    <button class="bet-tier" data-bet-amount="200">200 UGX</button>
+                    <button class="bet-tier active" data-bet-amount="500">500 UGX</button>
+                    <button class="bet-tier" data-bet-amount="1000">1000 UGX</button>
+                    <button class="bet-tier" data-bet-amount="2000">2000 UGX</button>
+                    <button class="bet-tier" data-bet-amount="5000">5000 UGX</button>
+                    <button class="bet-tier" data-bet-amount="10000">10000 UGX</button>
+                </div>
+                
+                <!-- Manual Bet Input -->
+                <div class="manual-bet">
+                    <span>Or enter custom amount:</span>
+                    <input type="number" id="customBetAmount" min="100" max="10000" step="100" value="200">
+                    <span>UGX</span>
+                </div>
+                
+                <div class="balance-info">
+                    <i class="fas fa-wallet"></i> Balance: <span class="balance-amount">10,000 UGX</span>
+                </div>
+                
+                <!-- Coin Mode Selection -->
+                <div class="coin-mode">
+                    <button class="mode-btn active" data-mode="single">Single Coin</button>
+                    <button class="mode-btn" data-mode="double">Two Coins</button>
+                </div>
+                
+                <div class="bet-selection">
+                    <button class="bet-btn" data-bet="heads">Heads (1000)</button>
+                    <button class="bet-btn" data-bet="tails">Tails (UGX)</button>
+                    <button class="bet-btn" data-bet="match">Match</button>
+                </div>
+                
+                <div class="special-effects">
+                    <div class="coins-container">
+                        <div class="coin-wrapper">
+                            <div class="coin" id="coin1">
+                                <div class="coin-face heads"></div>
+                                <div class="coin-face tails"></div>
+                                <div class="coin-edge"></div>
+                            </div>
+                        </div>
+                        <div class="coin-wrapper" id="secondCoinWrapper" style="display: none;">
+                            <div class="coin" id="coin2">
+                                <div class="coin-face heads"></div>
+                                <div class="coin-face tails"></div>
+                                <div class="coin-edge"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="win-animation" id="winAnimation">
+                        <i class="fas fa-trophy" style="font-size: 3rem; color: gold;"></i>
+                    </div>
+                </div>
+                
+                <button id="flipBtn" class="action-btn"><i class="fas fa-sync-alt"></i> Flip Coins (<span id="currentBetAmount">200</span> UGX)</button>
+                
+                <!-- Premium Features -->
+                <div class="premium-features">
+                    <h3 class="premium-title"><i class="fas fa-crown"></i> Premium Features</h3>
+                    <div class="premium-buttons">
+                        <button class="premium-btn" id="luckyCoinBtn"><i class="fas fa-coins"></i> Lucky Coin (500 UGX)</button>
+                        <button class="premium-btn" id="doubleRewardsBtn"><i class="fas fa-coins"></i> Double Rewards (1000 UGX)</button>
+                        <button class="premium-btn" id="insuranceBtn"><i class="fas fa-shield-alt"></i> Insurance (300 UGX)</button>
+                    </div>
+                </div>
+                
+                <div class="result-container" id="resultContainer">
+                    <div class="result-outcome" id="resultOutcome">Result: Heads, Tails</div>
+                    <div class="result-text" id="resultText"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dice Game Section -->
+    <div id="dice-game-section" class="game-section">
+        <div class="container main-content">
+            <a href="#" class="back-button" data-section="dashboard">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+            
+            <div class="game-container">
+                <h1 class="game-title"><i class="fas fa-dice-d20"></i> Ultimate Dice Game</h1>
+                
+                <!-- Addictive Elements -->
+                <div class="addictive-elements">
+                    <div class="streak-counter">
+                        <i class="fas fa-fire"></i> Win Streak: <span id="diceStreakCount">0</span>
+                    </div>
+                    <div class="daily-bonus" id="diceDailyBonus">
+                        <i class="fas fa-gift"></i> Daily Bonus
+                    </div>
+                    <div class="vip-status">
+                        <i class="fas fa-crown"></i> Bronze VIP
+                    </div>
+                </div>
+                
+                <div class="game-info">
+                    <p>Bet <span class="odds-info" id="diceCurrentBetDisplay">200</span> UGX to win <span class="odds-info" id="dicePotentialWin">360</span> UGX (<span id="diceMultiplier">1.8</span>x)</p>
+                    <p>Win probability: <span class="odds-info">25%</span> | House edge: <span class="odds-info">5%</span></p>
+                </div>
+                
+                <!-- Betting Tiers -->
+                <div class="betting-tiers">
+                    <button class="bet-tier" data-bet-amount="200">200 UGX</button>
+                    <button class="bet-tier active" data-bet-amount="500">500 UGX</button>
+                    <button class="bet-tier" data-bet-amount="1000">1000 UGX</button>
+                    <button class="bet-tier" data-bet-amount="2000">2000 UGX</button>
+                </div>
+                
+                <div class="balance-info">
+                    <i class="fas fa-wallet"></i> Balance: <span class="balance-amount">5,200 UGX</span>
+                </div>
+                
+                <div class="bet-selection">
+                    <button class="bet-btn" data-bet="above">Above 7</button>
+                    <button class="bet-btn" data-bet="under">Under 7</button>
+                    <button class="bet-btn" data-bet="lucky">Lucky 7</button>
+                </div>
+                
+                <div class="special-effects">
+                    <div class="dice-container">
+                        <div class="dice" id="dice1">
+                            <div class="dice-face face-1 front">
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-2 back">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-3 right">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-4 left">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-5 top">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-6 bottom">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="dice" id="dice2">
+                            <div class="dice-face face-1 front">
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-2 back">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-3 right">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-4 left">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-5 top">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                            <div class="dice-face face-6 bottom">
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                                <div class="dot"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="win-animation" id="diceWinAnimation">
+                        <i class="fas fa-trophy" style="font-size: 3rem; color: gold;"></i>
+                    </div>
+                </div>
+                
+                <button id="rollBtn" class="action-btn"><i class="fas fa-dice"></i> Roll Dice (<span id="diceCurrentBetAmount">200</span> UGX)</button>
+                
+                <!-- Premium Features -->
+                <div class="premium-features">
+                    <h3 class="premium-title"><i class="fas fa-crown"></i> Premium Features</h3>
+                    <div class="premium-buttons">
+                        <button class="premium-btn" id="luckyDiceBtn"><i class="fas fa-dice-d6"></i> Lucky Dice (500 UGX)</button>
+                        <button class="premium-btn" id="diceDoubleRewardsBtn"><i class="fas fa-coins"></i> Double Rewards (1000 UGX)</button>
+                        <button class="premium-btn" id="diceInsuranceBtn"><i class="fas fa-shield-alt"></i> Insurance (300 UGX)</button>
+                    </div>
+                </div>
+                
+                <div class="result-container" id="diceResultContainer">
+                    <div class="result-sum" id="resultSum">Sum: 0</div>
+                    <div class="result-text" id="diceResultText"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Jada 5</h3>
+                    <p>Your trusted platform for exciting games and lottery draws.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Games</a></li>
+                        <li><a href="#">Results</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Responsible Gaming</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> support@jada5.com</li>
+                        <li><i class="fas fa-phone"></i> +256 394 528718</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Jada 5. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Game Variables
+        let selectedBet = null;
+        let coinMode = "single";
+        let balance = 10000;
+        let currentBetAmount = 200;
+        let winMultiplier = 2.5; // 200 bet wins 500 (2.5x)
+        let winProbability = 0.40; // 40% win rate for low bets
+        let streakCount = 0;
+        let dailyBonusClaimed = false;
+        let luckyCoinActive = false;
+        let doubleRewardsActive = false;
+        let insuranceActive = false;
+        let isFlipping = false;
+
+        // Dice Game Variables
+        let diceBalance = 5200;
+        let diceCurrentBetAmount = 200;
+        let diceWinMultiplier = 1.8;
+        let diceWinProbability = 0.25;
+        let diceStreakCount = 0;
+        let diceDailyBonusClaimed = false;
+        let luckyDiceActive = false;
+        let diceDoubleRewardsActive = false;
+        let diceInsuranceActive = false;
+        let houseEdge = 0.05; // 5% house edge
+
+        // DOM Elements
+        const themeSwitcher = document.getElementById('themeSwitcher');
+        const themeIcon = themeSwitcher.querySelector('i');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('mainNav');
+        const authSection = document.getElementById('authSection');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const coinGameSection = document.getElementById('coin-game-section');
+        const diceGameSection = document.getElementById('dice-game-section');
+        const userProfile = document.getElementById('userProfile');
+        const authButtons = document.getElementById('authButtons');
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const walletBtn = document.getElementById('walletBtn');
+        const headerBalance = document.getElementById('header-balance');
+        const welcomeUser = document.getElementById('welcome-user');
+        
+        // Game navigation
+        const playGameBtns = document.querySelectorAll('.play-game-btn');
+        const backButtons = document.querySelectorAll('.back-button');
+        const gameSections = document.querySelectorAll('.game-section');
+        const dashboardSections = document.querySelectorAll('.dashboard-section');
+
+        // Check if user is logged in
+        function checkAuthStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            
+            if (isLoggedIn) {
+                authSection.style.display = 'none';
+                dashboardSection.style.display = 'block';
+                userProfile.style.display = 'flex';
+                authButtons.style.display = 'none';
+                
+                // Load user data if available
+                const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+                if (userData.firstName) {
+                    document.querySelector('.user-name').textContent = userData.firstName;
+                    document.querySelector('.user-avatar').textContent = userData.firstName.charAt(0);
+                    welcomeUser.textContent = `Welcome back, ${userData.firstName}!`;
+                }
+            } else {
+                authSection.style.display = 'block';
+                dashboardSection.style.display = 'none';
+                userProfile.style.display = 'none';
+                authButtons.style.display = 'flex';
+            }
+        }
+
+        // Theme Switcher
+        themeSwitcher.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Navigation between sections
+        function navigateToSection(sectionId) {
+            // Hide all sections
+            dashboardSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show the requested section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update active link in sidebar
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-menu a[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.getAttribute('data-section');
+                navigateToSection(`${section}-section`);
+            });
+        });
+
+        // User dropdown navigation
+        document.querySelectorAll('.user-profile .dropdown-content a[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.getAttribute('data-section');
+                navigateToSection(`${section}-section`);
+            });
+        });
+
+        // Wallet button in header
+        walletBtn.addEventListener('click', () => {
+            navigateToSection('wallet-section');
+        });
+
+        // Game navigation
+        playGameBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const game = btn.getAttribute('data-game');
+                
+                // Hide dashboard and show game section
+                dashboardSection.style.display = 'none';
+                
+                if (game === 'coin') {
+                    coinGameSection.classList.add('active');
+                } else if (game === 'dice') {
+                    diceGameSection.classList.add('active');
+                } else if (game === 'wheel') {
+                    dashboardSection.style.display = 'block';
+                    navigateToSection('wheel-games');
+                }
+            });
+        });
+
+        // Back to dashboard
+        backButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Hide all game sections
+                gameSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show dashboard
+                dashboardSection.style.display = 'block';
+            });
+        });
+
+        // Auth buttons event listeners
+        loginBtn.addEventListener('click', () => {
+            authSection.style.display = 'block';
+            dashboardSection.style.display = 'none';
+        });
+        
+        signupBtn.addEventListener('click', () => {
+            authSection.style.display = 'block';
+            dashboardSection.style.display = 'none';
+            // Switch to signup tab logic would go here
+        });
+
+        // Logout functionality
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('isLoggedIn');
+            checkAuthStatus();
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication status
+            checkAuthStatus();
+            
+            // Set current year for footer
+            document.querySelector('.footer-bottom p').innerHTML = `&copy; ${new Date().getFullYear()} Jada 5. All rights reserved.`;
+            
+            // Initialize wallet functionality
+            updateBalance();
+            
+            // Initialize coin flip game
+            initCoinFlipGame();
+            
+            // Initialize dice game
+            initDiceGame();
+        });
+
+        // Function to update balance
+        function updateBalance() {
+            // Get balance from localStorage or set to 0 if not exists
+            let balance = parseFloat(localStorage.getItem('walletBalance') || '0');
+            
+            headerBalance.textContent = `UGX ${balance.toLocaleString()}`;
+            return balance;
+        }
+
+        // Initialize Coin Flip Game
+        function initCoinFlipGame() {
+            // DOM Elements for Coin Flip
+            const coinBetButtons = document.querySelectorAll('#coin-game-section .bet-btn');
+            const coinBetTiers = document.querySelectorAll('#coin-game-section .bet-tier');
+            const coinModeButtons = document.querySelectorAll('#coin-game-section .mode-btn');
+            const flipBtn = document.getElementById('flipBtn');
+            const coin1 = document.getElementById('coin1');
+            const coin2 = document.getElementById('coin2');
+            const secondCoinWrapper = document.getElementById('secondCoinWrapper');
+            const resultContainer = document.getElementById('resultContainer');
+            const resultOutcome = document.getElementById('resultOutcome');
+            const resultText = document.getElementById('resultText');
+            const balanceAmount = document.querySelector('#coin-game-section .balance-amount');
+            const streakCounter = document.getElementById('streakCount');
+            const dailyBonus = document.getElementById('dailyBonus');
+            const winAnimation = document.getElementById('winAnimation');
+            const currentBetDisplay = document.getElementById('currentBetDisplay');
+            const potentialWinDisplay = document.getElementById('potentialWin');
+            const multiplierDisplay = document.getElementById('multiplier');
+            const currentBetAmountDisplay = document.getElementById('currentBetAmount');
+            const luckyCoinBtn = document.getElementById('luckyCoinBtn');
+            const doubleRewardsBtn = document.getElementById('doubleRewardsBtn');
+            const insuranceBtn = document.getElementById('insuranceBtn');
+            const notification = document.getElementById('notification');
+            const customBetAmount = document.getElementById('customBetAmount');
+
+            // Update display
+            updateCoinDisplay();
+
+            // Theme Toggling
+            themeSwitcher.addEventListener('click', () => {
+                document.body.classList.toggle('dark-theme');
+                if (document.body.classList.contains('dark-theme')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+            });
+
+            // Select coin mode
+            coinModeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (isFlipping) return;
+                    
+                    coinModeButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    coinMode = button.getAttribute('data-mode');
+                    
+                    // Show/hide second coin based on mode
+                    if (coinMode === 'double') {
+                        secondCoinWrapper.style.display = 'block';
+                    } else {
+                        secondCoinWrapper.style.display = 'none';
+                    }
+                    
+                    updateCoinDisplay();
+                });
+            });
+
+            // Select bet type
+            coinBetButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    if (isFlipping) return;
+                    
+                    coinBetButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    selectedBet = button.getAttribute('data-bet');
+                    updateCoinDisplay();
+                });
+            });
+
+            // Select bet amount
+            coinBetTiers.forEach(tier => {
+                tier.addEventListener('click', () => {
+                    if (isFlipping) return;
+                    
+                    coinBetTiers.forEach(t => t.classList.remove('active'));
+                    tier.classList.add('active');
+                    currentBetAmount = parseInt(tier.getAttribute('data-bet-amount'));
+                    customBetAmount.value = currentBetAmount;
+                    
+                    adjustCoinDifficulty();
+                    updateCoinDisplay();
+                });
+            });
+
+            // Custom bet amount input
+            customBetAmount.addEventListener('change', () => {
+                if (isFlipping) return;
+                
+                let value = parseInt(customBetAmount.value);
+                
+                // Validate input
+                if (isNaN(value) || value < 100) {
+                    value = 100;
+                } else if (value > 10000) {
+                    value = 10000;
+                }
+                
+                // Round to nearest 100
+                value = Math.round(value / 100) * 100;
+                customBetAmount.value = value;
+                currentBetAmount = value;
+                
+                // Deselect all bet tiers
+                coinBetTiers.forEach(t => t.classList.remove('active'));
+                
+                adjustCoinDifficulty();
+                updateCoinDisplay();
+            });
+
+            // Adjust difficulty based on bet amount
+            function adjustCoinDifficulty() {
+                if (currentBetAmount >= 10000) {
+                    winProbability = 0.05; // 5% chance to win at highest tier
+                    winMultiplier = 1.2; // Lower multiplier for high bets
+                } else if (currentBetAmount >= 5000) {
+                    winProbability = 0.10; // 10% chance to win
+                    winMultiplier = 1.5;
+                } else if (currentBetAmount >= 2000) {
+                    winProbability = 0.20; // 20% chance to win
+                    winMultiplier = 2.0;
+                } else if (currentBetAmount >= 1000) {
+                    winProbability = 0.30; // 30% chance to win
+                    winMultiplier = 2.2;
+                } else if (currentBetAmount >= 500) {
+                    winProbability = 0.35; // 35% chance to win
+                    winMultiplier = 2.3;
+                } else {
+                    winProbability = 0.40; // 40% chance to win for lowest bets
+                    winMultiplier = 2.5;
+                }
+                
+                // Adjust for coin mode
+                if (coinMode === 'double') {
+                    winProbability *= 0.8; // Make it 20% harder in two coin mode
+                }
+            }
+
+            // Daily bonus claim
+            dailyBonus.addEventListener('click', () => {
+                if (isFlipping) return;
+                
+                if (!dailyBonusClaimed) {
+                    balance += 1000;
+                    dailyBonusClaimed = true;
+                    updateCoinDisplay();
+                    showNotification('Daily bonus claimed! 1000 UGX added to your balance.');
+                    dailyBonus.style.opacity = '0.5';
+                    dailyBonus.style.pointerEvents = 'none';
+                }
+            });
+
+            // Premium features
+            luckyCoinBtn.addEventListener('click', () => {
+                if (isFlipping) return;
+                
+                if (balance >= 500) {
+                    balance -= 500;
+                    luckyCoinActive = true;
+                    updateCoinDisplay();
+                    showNotification('Lucky Coin activated for your next flip! Increased win probability.');
+                    luckyCoinBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        luckyCoinActive = false;
+                        luckyCoinBtn.disabled = false;
+                        showNotification('Lucky Coin effect has ended.');
+                    }, 60000);
+                } else {
+                    showNotification('Insufficient balance for Lucky Coin');
+                }
+            });
+
+            doubleRewardsBtn.addEventListener('click', () => {
+                if (isFlipping) return;
+                
+                if (balance >= 1000) {
+                    balance -= 1000;
+                    doubleRewardsActive = true;
+                    updateCoinDisplay();
+                    showNotification('Double Rewards activated for your next flip!');
+                    doubleRewardsBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        doubleRewardsActive = false;
+                        doubleRewardsBtn.disabled = false;
+                        showNotification('Double Rewards effect has ended.');
+                    }, 60000);
+                } else {
+                    showNotification('Insufficient balance for Double Rewards');
+                }
+            });
+
+            insuranceBtn.addEventListener('click', () => {
+                if (isFlipping) return;
+                
+                if (balance >= 300) {
+                    balance -= 300;
+                    insuranceActive = true;
+                    updateCoinDisplay();
+                    showNotification('Insurance purchased. You will get 50% back if you lose.');
+                    insuranceBtn.disabled = true;
+                } else {
+                    showNotification('Insufficient balance for Insurance');
+                }
+            });
+
+            // Flip the coins
+            flipBtn.addEventListener('click', () => {
+                if (!selectedBet) {
+                    showNotification('Please select a bet type first');
+                    return;
+                }
+                
+                if (balance < currentBetAmount) {
+                    showNotification('Insufficient balance to flip the coins');
+                    return;
+                }
+                
+                // Set flipping state and disable controls
+                isFlipping = true;
+                disableCoinControls();
+                
+                // Deduct flip cost
+                balance -= currentBetAmount;
+                updateCoinDisplay();
+                
+                // Disable flip button during animation
+                flipBtn.disabled = true;
+                
+                // Generate random coin values with adjusted probabilities
+                const coin1Value = Math.random() < 0.5 ? 'heads' : 'tails';
+                const coin2Value = coinMode === 'double' ? (Math.random() < 0.5 ? 'heads' : 'tails') : null;
+                
+                // Set coin faces based on values
+                setCoinFace(coin1, coin1Value);
+                if (coinMode === 'double') {
+                    setCoinFace(coin2, coin2Value);
+                }
+                
+                // Animate coins
+                animateCoin(coin1);
+                if (coinMode === 'double') {
+                    animateCoin(coin2);
+                }
+                
+                // Show result after animation
+                setTimeout(() => {
+                    let resultString = `Result: ${coin1Value.charAt(0).toUpperCase() + coin1Value.slice(1)}`;
+                    if (coinMode === 'double') {
+                        resultString += `, ${coin2Value.charAt(0).toUpperCase() + coin2Value.slice(1)}`;
+                    }
+                    resultOutcome.textContent = resultString;
+                    
+                    // Calculate win probability (adjusted based on bet amount)
+                    let currentWinProbability = winProbability;
+                    if (luckyCoinActive) {
+                        currentWinProbability = Math.min(0.8, currentWinProbability * 1.5); // Increase by 50% with lucky coin
+                    }
+                    
+                    // Check if player wins based on their bet selection and coin values
+                    let playerWins = false;
+                    
+                    // First determine if player should win based on probability
+                    const randomValue = Math.random();
+                    const shouldWinByProbability = randomValue <= currentWinProbability;
+                    
+                    // Now check if the actual coin results match the player's bet
+                    let actualWin = false;
+                    
+                    switch(selectedBet) {
+                        case 'heads':
+                            actualWin = (coin1Value === 'heads');
+                            if (coinMode === 'double') {
+                                actualWin = (coin1Value === 'heads' && coin2Value === 'heads');
+                            }
+                            break;
+                        case 'tails':
+                            actualWin = (coin1Value === 'tails');
+                            if (coinMode === 'double') {
+                                actualWin = (coin1Value === 'tails' && coin2Value === 'tails');
+                            }
+                            break;
+                        case 'match':
+                            if (coinMode === 'double') {
+                                actualWin = (coin1Value === coin2Value);
+                            } else {
+                                showNotification('Match bet is only available in two coins mode');
+                                actualWin = false;
+                            }
+                            break;
+                    }
+                    
+                    // Player wins if either:
+                    // 1. They should win by probability AND the actual result matches their bet
+                    // 2. They have lucky coin active AND should win by probability (overrides actual result)
+                    playerWins = (shouldWinByProbability && actualWin) || (luckyCoinActive && shouldWinByProbability);
+                    
+                    let resultClass, resultMessage;
+                    
+                    if (playerWins) {
+                        // Player wins
+                        resultClass = 'win';
+                        let winAmount = Math.floor(currentBetAmount * winMultiplier);
+                        
+                        // Double rewards if active
+                        if (doubleRewardsActive) {
+                            winAmount *= 2;
+                        }
+                        
+                        resultMessage = `You win ${winAmount.toLocaleString()} UGX!`;
+                        balance += winAmount;
+                        
+                        // Increase streak
+                        streakCount++;
+                        streakCounter.textContent = streakCount;
+                        
+                        // Show win animation
+                        showWinAnimation(winAnimation);
+                        
+                        // Special bonus for high streaks
+                        if (streakCount % 5 === 0) {
+                            const bonus = Math.floor(currentBetAmount * 0.5);
+                            balance += bonus;
+                            resultMessage += ` + ${bonus.toLocaleString()} UGX streak bonus!`;
+                        }
+                    } else {
+                        // Player loses
+                        resultClass = 'lose';
+                        resultMessage = 'You lose! Try again.';
+                        
+                        // Insurance refund
+                        if (insuranceActive) {
+                            const refund = Math.floor(currentBetAmount * 0.5);
+                            balance += refund;
+                            resultMessage += ` Insurance refund: ${refund} UGX`;
+                            insuranceActive = false;
+                            insuranceBtn.disabled = false;
+                        }
+                        
+                        // Reset streak
+                        streakCount = 0;
+                        streakCounter.textContent = streakCount;
+                        
+                        // Near-miss effect for almost wins
+                        if (coinMode === 'double' && selectedBet === 'match' && 
+                            ((coin1Value === 'heads' && coin2Value === 'tails') || 
+                             (coin1Value === 'tails' && coin2Value === 'heads'))) {
+                            resultContainer.classList.add('near-miss');
+                            setTimeout(() => {
+                                resultContainer.classList.remove('near-miss');
+                            }, 500);
+                        }
+                    }
+                    
+                    resultText.className = `result-text ${resultClass}`;
+                    resultText.textContent = resultMessage;
+                    updateCoinDisplay();
+                    
+                    resultContainer.style.display = 'block';
+                    flipBtn.disabled = false;
+                    
+                    // Deactivate premium features after use
+                    if (luckyCoinActive || doubleRewardsActive) {
+                        luckyCoinActive = false;
+                        doubleRewardsActive = false;
+                        luckyCoinBtn.disabled = false;
+                        doubleRewardsBtn.disabled = false;
+                    }
+                    
+                    // Re-enable controls
+                    isFlipping = false;
+                    enableCoinControls();
+                }, 2000);
+            });
+            
+            // Disable controls during flip
+            function disableCoinControls() {
+                coinBetButtons.forEach(btn => btn.disabled = true);
+                coinBetTiers.forEach(tier => tier.disabled = true);
+                coinModeButtons.forEach(btn => btn.disabled = true);
+                customBetAmount.disabled = true;
+                dailyBonus.style.pointerEvents = 'none';
+                luckyCoinBtn.disabled = true;
+                doubleRewardsBtn.disabled = true;
+                insuranceBtn.disabled = true;
+            }
+            
+            // Enable controls after flip
+            function enableCoinControls() {
+                coinBetButtons.forEach(btn => btn.disabled = false);
+                coinBetTiers.forEach(tier => tier.disabled = false);
+                coinModeButtons.forEach(btn => btn.disabled = false);
+                customBetAmount.disabled = false;
+                dailyBonus.style.pointerEvents = 'auto';
+                if (!luckyCoinActive) luckyCoinBtn.disabled = false;
+                if (!doubleRewardsActive) doubleRewardsBtn.disabled = false;
+                if (!insuranceActive) insuranceBtn.disabled = false;
+            }
+            
+            // Set the coin face based on value
+            function setCoinFace(coin, value) {
+                // Reset rotation
+                coin.style.transform = 'rotateY(0)';
+                
+                // Force a reflow to ensure the reset is applied
+                void coin.offsetWidth;
+                
+                // Set the rotation based on the value
+                if (value === 'tails') {
+                    // For tails, we need to do a full flip (180deg + multiple rotations for animation)
+                    coin.style.transform = 'rotateY(1980deg)'; // 180deg + 5 full rotations (1800deg)
+                } else {
+                    // For heads, we need to do multiple rotations but end at 0deg
+                    coin.style.transform = 'rotateY(1800deg)'; // 5 full rotations (1800deg)
+                }
+            }
+            
+            // Animate coin flipping
+            function animateCoin(coin) {
+                // Reset animation
+                coin.style.animation = 'none';
+                void coin.offsetWidth; // Trigger reflow
+                
+                // Apply flipping animation
+                coin.style.animation = 'flip 1.5s ease-out';
+            }
+            
+            // Update display values
+            function updateCoinDisplay() {
+                balanceAmount.textContent = `${balance.toLocaleString()} UGX`;
+                currentBetDisplay.textContent = currentBetAmount;
+                currentBetAmountDisplay.textContent = currentBetAmount;
+                
+                // Calculate potential win
+                let potentialWin = Math.floor(currentBetAmount * winMultiplier);
+                if (doubleRewardsActive) potentialWin *= 2;
+                
+                potentialWinDisplay.textContent = potentialWin.toLocaleString();
+                multiplierDisplay.textContent = (winMultiplier * (doubleRewardsActive ? 2 : 1)).toFixed(1);
+            }
+            
+            // Win animation function
+            function showWinAnimation(animationElement) {
+                animationElement.style.display = 'flex';
+                
+                // Create confetti effect
+                for (let i = 0; i < 30; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = ['#48bb78', '#4a6cfa', '#ed8936', '#e53e3e'][Math.floor(Math.random() * 4)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    animationElement.appendChild(confetti);
+                }
+                
+                setTimeout(() => {
+                    animationElement.style.display = 'none';
+                    while (animationElement.firstChild) {
+                        animationElement.removeChild(animationElement.firstChild);
+                    }
+                }, 3000);
+            }
+        }
+
+        // Initialize Dice Game
+        function initDiceGame() {
+            // DOM Elements for Dice Game
+            const diceBetButtons = document.querySelectorAll('#dice-game-section .bet-btn');
+            const diceBetTiers = document.querySelectorAll('#dice-game-section .bet-tier');
+            const rollBtn = document.getElementById('rollBtn');
+            const dice1 = document.getElementById('dice1');
+            const dice2 = document.getElementById('dice2');
+            const resultContainer = document.getElementById('diceResultContainer');
+            const resultSum = document.getElementById('resultSum');
+            const resultText = document.getElementById('diceResultText');
+            const balanceAmount = document.querySelector('#dice-game-section .balance-amount');
+            const streakCounter = document.getElementById('diceStreakCount');
+            const dailyBonus = document.getElementById('diceDailyBonus');
+            const winAnimation = document.getElementById('diceWinAnimation');
+            const currentBetDisplay = document.getElementById('diceCurrentBetDisplay');
+            const potentialWinDisplay = document.getElementById('dicePotentialWin');
+            const multiplierDisplay = document.getElementById('diceMultiplier');
+            const currentBetAmountDisplay = document.getElementById('diceCurrentBetAmount');
+            const luckyDiceBtn = document.getElementById('luckyDiceBtn');
+            const doubleRewardsBtn = document.getElementById('diceDoubleRewardsBtn');
+            const insuranceBtn = document.getElementById('diceInsuranceBtn');
+            const notification = document.getElementById('notification');
+
+            // Update display
+            updateDiceDisplay();
+
+            // Select bet type
+            diceBetButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    diceBetButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    selectedBet = button.getAttribute('data-bet');
+                    updateDiceDisplay();
+                });
+            });
+
+            // Select bet amount
+            diceBetTiers.forEach(tier => {
+                tier.addEventListener('click', () => {
+                    diceBetTiers.forEach(t => t.classList.remove('active'));
+                    tier.classList.add('active');
+                    diceCurrentBetAmount = parseInt(tier.getAttribute('data-bet-amount'));
+                    updateDiceDisplay();
+                });
+            });
+
+            // Daily bonus claim
+            dailyBonus.addEventListener('click', () => {
+                if (!diceDailyBonusClaimed) {
+                    diceBalance += 500;
+                    diceDailyBonusClaimed = true;
+                    updateDiceDisplay();
+                    showNotification('Daily bonus claimed! 500 UGX added to your balance.');
+                    dailyBonus.style.opacity = '0.5';
+                } else {
+                    showNotification('You have already claimed your daily bonus today. Come back tomorrow!');
+                }
+            });
+
+            // Premium features
+            luckyDiceBtn.addEventListener('click', () => {
+                if (diceBalance >= 500) {
+                    diceBalance -= 500;
+                    luckyDiceActive = true;
+                    updateDiceDisplay();
+                    showNotification('Lucky Dice activated for your next roll! Increased win probability.');
+                    luckyDiceBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        luckyDiceActive = false;
+                        luckyDiceBtn.disabled = false;
+                        showNotification('Lucky Dice effect has ended.');
+                    }, 60000);
+                } else {
+                    showNotification('Insufficient balance for Lucky Dice');
+                }
+            });
+
+            doubleRewardsBtn.addEventListener('click', () => {
+                if (diceBalance >= 1000) {
+                    diceBalance -= 1000;
+                    diceDoubleRewardsActive = true;
+                    updateDiceDisplay();
+                    showNotification('Double Rewards activated for your next roll!');
+                    doubleRewardsBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        diceDoubleRewardsActive = false;
+                        doubleRewardsBtn.disabled = false;
+                        showNotification('Double Rewards effect has ended.');
+                    }, 60000);
+                } else {
+                    showNotification('Insufficient balance for Double Rewards');
+                }
+            });
+
+            insuranceBtn.addEventListener('click', () => {
+                if (diceBalance >= 300) {
+                    diceBalance -= 300;
+                    diceInsuranceActive = true;
+                    updateDiceDisplay();
+                    showNotification('Insurance purchased. You will get 50% back if you lose.');
+                    insuranceBtn.disabled = true;
+                } else {
+                    showNotification('Insufficient balance for Insurance');
+                }
+            });
+
+            // Roll the dice
+            rollBtn.addEventListener('click', () => {
+                if (!selectedBet) {
+                    showNotification('Please select a bet type first');
+                    return;
+                }
+                
+                if (diceBalance < diceCurrentBetAmount) {
+                    showNotification('Insufficient balance to roll the dice');
+                    return;
+                }
+                
+                // Deduct roll cost
+                diceBalance -= diceCurrentBetAmount;
+                updateDiceDisplay();
+                
+                // Disable roll button during animation
+                rollBtn.disabled = true;
+                
+                // Generate random dice values
+                const dice1Value = Math.floor(Math.random() * 6) + 1;
+                const dice2Value = Math.floor(Math.random() * 6) + 1;
+                const sum = dice1Value + dice2Value;
+                
+                // Set dice faces based on values
+                setDiceFace(dice1, dice1Value);
+                setDiceFace(dice2, dice2Value);
+                
+                // Animate dice
+                animateDice(dice1);
+                animateDice(dice2);
+                
+                // Show result after animation
+                setTimeout(() => {
+                    resultSum.textContent = `Sum: ${sum} (${dice1Value} + ${dice2Value})`;
+                    
+                    // Calculate win probability (25% base, increased with lucky dice)
+                    let currentWinProbability = diceWinProbability;
+                    if (luckyDiceActive) {
+                        currentWinProbability = 0.35; // 35% with lucky dice
+                    }
+                    
+                    // Check if player wins based on their bet selection and dice sum
+                    let playerWins = false;
+                    
+                    switch(selectedBet) {
+                        case 'above':
+                            playerWins = (sum > 7);
+                            break;
+                        case 'under':
+                            playerWins = (sum < 7);
+                            break;
+                        case 'lucky':
+                            playerWins = (sum === 7);
+                            break;
+                    }
+                    
+                    // Apply lucky dice effect - if lucky dice is active, use probability instead of exact match
+                    if (luckyDiceActive) {
+                        const randomValue = Math.random();
+                        playerWins = (randomValue <= currentWinProbability);
+                    }
+                    
+                    let resultClass, resultMessage;
+                    
+                    if (playerWins) {
+                        // Player wins
+                        resultClass = 'win';
+                        let winAmount = Math.floor(diceCurrentBetAmount * diceWinMultiplier);
+                        
+                        // Double rewards if active
+                        if (diceDoubleRewardsActive) {
+                            winAmount *= 2;
+                        }
+                        
+                        // Apply house edge
+                        winAmount = Math.floor(winAmount * (1 - houseEdge));
+                        
+                        resultMessage = `You win ${winAmount.toLocaleString()} UGX!`;
+                        diceBalance += winAmount;
+                        
+                        // Increase streak
+                        diceStreakCount++;
+                        streakCounter.textContent = diceStreakCount;
+                        
+                        // Show win animation
+                        showWinAnimation(winAnimation);
+                        
+                        // Special bonus for high streaks
+                        if (diceStreakCount % 5 === 0) {
+                            const bonus = diceCurrentBetAmount;
+                            diceBalance += bonus;
+                            resultMessage += ` + ${bonus.toLocaleString()} UGX streak bonus!`;
+                        }
+                    } else {
+                        // Player loses
+                        resultClass = 'lose';
+                        resultMessage = 'You lose! Try again.';
+                        
+                        // Insurance refund
+                        if (diceInsuranceActive) {
+                            const refund = Math.floor(diceCurrentBetAmount * 0.5);
+                            diceBalance += refund;
+                            resultMessage += ` Insurance refund: ${refund} UGX`;
+                            diceInsuranceActive = false;
+                            insuranceBtn.disabled = false;
+                        }
+                        
+                        // Reset streak
+                        diceStreakCount = 0;
+                        streakCounter.textContent = diceStreakCount;
+                        
+                        // Near-miss effect for sums close to 7
+                        if (sum === 6 || sum === 8) {
+                            resultContainer.classList.add('near-miss');
+                            setTimeout(() => {
+                                resultContainer.classList.remove('near-miss');
+                            }, 500);
+                        }
+                    }
+                    
+                    resultText.className = `result-text ${resultClass}`;
+                    resultText.textContent = resultMessage;
+                    updateDiceDisplay();
+                    
+                    resultContainer.style.display = 'block';
+                    rollBtn.disabled = false;
+                    
+                    // Deactivate premium features after use
+                    if (luckyDiceActive || diceDoubleRewardsActive) {
+                        luckyDiceActive = false;
+                        diceDoubleRewardsActive = false;
+                        luckyDiceBtn.disabled = false;
+                        doubleRewardsBtn.disabled = false;
+                    }
+                }, 2000);
+            });
+            
+            // Set the dice face based on value
+            function setDiceFace(dice, value) {
+                // Remove all existing face classes
+                const faces = ['face-1', 'face-2', 'face-3', 'face-4', 'face-5', 'face-6'];
+                const sides = ['front', 'back', 'right', 'left', 'top', 'bottom'];
+                
+                // Set the correct face for each side
+                sides.forEach(side => {
+                    const sideElement = dice.querySelector(`.${side}`);
+                    
+                    // Remove all face classes
+                    faces.forEach(face => {
+                        sideElement.classList.remove(face);
+                    });
+                    
+                    // Add the correct face class
+                    sideElement.classList.add(`face-${value}`);
+                    
+                    // Clear existing dots
+                    while (sideElement.firstChild) {
+                        sideElement.removeChild(sideElement.firstChild);
+                    }
+                    
+                    // Add the correct number of dots
+                    for (let i = 0; i < value; i++) {
+                        const dot = document.createElement('div');
+                        dot.className = 'dot';
+                        sideElement.appendChild(dot);
+                    }
+                    
+                    // Position the dots based on the face value
+                    positionDots(sideElement, value);
+                });
+            }
+            
+            // Position the dots correctly based on dice value
+            function positionDots(sideElement, value) {
+                const dots = sideElement.querySelectorAll('.dot');
+                
+                switch(value) {
+                    case 1:
+                        dots[0].style.top = '50%';
+                        dots[0].style.left = '50%';
+                        dots[0].style.transform = 'translate(-50%, -50%)';
+                        break;
+                    case 2:
+                        dots[0].style.top = '25%';
+                        dots[0].style.left = '25%';
+                        dots[1].style.bottom = '25%';
+                        dots[1].style.right = '25%';
+                        break;
+                    case 3:
+                        dots[0].style.top = '25%';
+                        dots[0].style.left = '25%';
+                        dots[1].style.top = '50%';
+                        dots[1].style.left = '50%';
+                        dots[1].style.transform = 'translate(-50%, -50%)';
+                        dots[2].style.bottom = '25%';
+                        dots[2].style.right = '25%';
+                        break;
+                    case 4:
+                        dots[0].style.top = '25%';
+                        dots[0].style.left = '25%';
+                        dots[1].style.top = '25%';
+                        dots[1].style.right = '25%';
+                        dots[2].style.bottom = '25%';
+                        dots[2].style.left = '25%';
+                        dots[3].style.bottom = '25%';
+                        dots[3].style.right = '25%';
+                        break;
+                    case 5:
+                        dots[0].style.top = '25%';
+                        dots[0].style.left = '25%';
+                        dots[1].style.top = '25%';
+                        dots[1].style.right = '25%';
+                        dots[2].style.top = '50%';
+                        dots[2].style.left = '50%';
+                        dots[2].style.transform = 'translate(-50%, -50%)';
+                        dots[3].style.bottom = '25%';
+                        dots[3].style.left = '25%';
+                        dots[4].style.bottom = '25%';
+                        dots[4].style.right = '25%';
+                        break;
+                    case 6:
+                        dots[0].style.top = '25%';
+                        dots[0].style.left = '25%';
+                        dots[1].style.top = '25%';
+                        dots[1].style.right = '25%';
+                        dots[2].style.top = '50%';
+                        dots[2].style.left = '25%';
+                        dots[2].style.transform = 'translateY(-50%)';
+                        dots[3].style.top = '50%';
+                        dots[3].style.right = '25%';
+                        dots[3].style.transform = 'translateY(-50%)';
+                        dots[4].style.bottom = '25%';
+                        dots[4].style.left = '25%';
+                        dots[5].style.bottom = '25%';
+                        dots[5].style.right = '25%';
+                        break;
+                }
+            }
+            
+            // Animate dice rolling
+            function animateDice(dice) {
+                // Reset animation
+                dice.style.animation = 'none';
+                void dice.offsetWidth; // Trigger reflow
+                
+                // Apply rolling animation
+                dice.style.animation = 'roll 1s ease-out';
+            }
+            
+            // Update display values
+            function updateDiceDisplay() {
+                balanceAmount.textContent = `${diceBalance.toLocaleString()} UGX`;
+                currentBetDisplay.textContent = diceCurrentBetAmount;
+                currentBetAmountDisplay.textContent = diceCurrentBetAmount;
+                
+                // Calculate potential win
+                let potentialWin = Math.floor(diceCurrentBetAmount * diceWinMultiplier);
+                if (diceDoubleRewardsActive) potentialWin *= 2;
+                potentialWin = Math.floor(potentialWin * (1 - houseEdge));
+                
+                potentialWinDisplay.textContent = potentialWin.toLocaleString();
+                multiplierDisplay.textContent = (diceWinMultiplier * (diceDoubleRewardsActive ? 2 : 1)).toFixed(1);
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
